@@ -1,0 +1,42 @@
+[project]
+name = "template"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Yashwanth", email = "yerukulla@sapientpriors.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # Pyflakes
+    "I",   # import order
+    "B",   # common bug patterns
+    "UP",  # modern Python syntax
+    "SIM", # simplifications
+    "RUF", # Ruff-specific rules
+]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+
+[build-system]
+requires = ["uv_build>=0.9.4,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "prek>=0.4.14",
+    "pyright>=1.1.411",
+    "ruff>=0.16.3",
+]
